@@ -23,3 +23,6 @@ Use Pytest as part of the standard tech stack.
 
 ## Use Kubernetes
 Use Kubernetes as part of the standard tech stack.
+
+## Helm Chart Deployment
+When using Kubernetes, make sure that you build a Helm chart.

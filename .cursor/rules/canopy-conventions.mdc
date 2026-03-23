@@ -6,17 +6,20 @@ alwaysApply: true
 
 # Conventions
 
-## Use UTC timestamps everywhere
-Use UTC timestamps everywhere
-
 ## Input validation required
 Input validation required
+
+## No hardcoded secrets
+No hardcoded secrets
+
+## All APIs must be authenticated
+All APIs must be authenticated
 
 ## No direct commits to main
 No direct commits to main
 
-## Write unit tests for new code
-Write unit tests for new code
+## No direct commits to main
+No direct commits to main
 
 ## Use conventional commits
 Use conventional commits

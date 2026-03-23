@@ -7,10 +7,12 @@ All API errors must return { error: { code, message } } format.
 All external input must be validated with a schema (Zod, Joi, etc.).
 ### No PII in logs
 Never log emails, phone numbers, SSN, or other personal data.
-### Use UTC timestamps everywhere
-Use UTC timestamps everywhere
 ### Input validation required
 Input validation required
+### No hardcoded secrets
+No hardcoded secrets
+### All APIs must be authenticated
+All APIs must be authenticated
 ### Use Python
 Use Python as part of the standard tech stack.
 ### Use FastAPI
@@ -23,7 +25,9 @@ Use Pytest as part of the standard tech stack.
 Use Kubernetes as part of the standard tech stack.
 ### No direct commits to main
 No direct commits to main
-### Write unit tests for new code
-Write unit tests for new code
+### No direct commits to main
+No direct commits to main
 ### Use conventional commits
 Use conventional commits
+### Helm Chart Deployment
+When using Kubernetes, make sure that you build a Helm chart.
