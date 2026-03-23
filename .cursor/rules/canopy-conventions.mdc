@@ -9,8 +9,11 @@ alwaysApply: true
 ## Use UTC timestamps everywhere
 Use UTC timestamps everywhere
 
-## All APIs must be authenticated
-All APIs must be authenticated
+## Input validation required
+Input validation required
+
+## No direct commits to main
+No direct commits to main
 
 ## Write unit tests for new code
 Write unit tests for new code
