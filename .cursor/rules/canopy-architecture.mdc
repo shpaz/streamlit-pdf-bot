@@ -1,13 +1,17 @@
 ---
-description: Architecture standards from Canopy (shpaz)
+description: Architecture standards from Canopy (shpaz, locked)
 globs:
 alwaysApply: true
 ---
 
 # Architecture standards
 
-## Structured error responses
-All API errors must return { error: { code, message } } format.
+## Clinical data integrity — event sourcing
+Never UPDATE or DELETE clinical records (encounters, observations, medications) directly.
+Use event sourcing: append correction events instead of mutating records. The event log is the source of truth.
+Every clinical data change must be traceable to a user, timestamp, and reason.
+Support audit queries: "show me all changes to this patient's medication history."
+This is not just a technical choice — clinical record integrity has legal implications.
 
 ## Use Python
 Use Python as part of the standard tech stack.
@@ -18,11 +22,14 @@ Use FastAPI as part of the standard tech stack.
 ## Use PostgreSQL
 Use PostgreSQL as part of the standard tech stack.
 
+## Use Microservices
+Use Microservices as part of the standard tech stack.
+
 ## Use Pytest
 Use Pytest as part of the standard tech stack.
 
-## Use Kubernetes
-Use Kubernetes as part of the standard tech stack.
+## Use HIPAA PHI handling
+Use HIPAA PHI handling as part of the standard tech stack.
 
-## Helm Chart Deployment
-When using Kubernetes, make sure that you build a Helm chart.
+## Use HL7 FHIR
+Use HL7 FHIR as part of the standard tech stack.
