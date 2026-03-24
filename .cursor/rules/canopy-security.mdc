@@ -6,11 +6,23 @@ alwaysApply: true
 
 # Security constraints
 
-## No hardcoded secrets
-Never hardcode API keys, tokens, or passwords. Use environment variables or a secrets manager.
+## Factual accuracy — no fabrication
+AI must NEVER fabricate quotes, statistics, research findings, or factual claims.
+All statistics must include a source and date. If you cannot cite a source, do not include the statistic.
+Do not attribute quotes to real people unless verified. Do not invent interview quotes.
+When summarizing research or reports, link to the original source.
+If uncertain about a fact, flag it for human review rather than guessing.
 
-## Input validation required
-All external input must be validated with a schema (Zod, Joi, etc.).
+## Competitor mentions — factual comparisons only
+Never disparage competitors. All competitive references must be factual, verifiable, and fair.
+Allowed: factual feature comparisons with cited sources, market category descriptions.
+Not allowed: subjective quality judgments, unverified claims, negative characterizations, FUD.
+When comparing products, use objective criteria: pricing (with date), features (publicly documented), performance (with methodology).
+When in doubt, omit the competitive reference. Legal review required for any competitive claim in external content.
 
-## No PII in logs
-Never log emails, phone numbers, SSN, or other personal data.
+## Copyright and attribution
+AI must not reproduce copyrighted content — all generated content must be original.
+Do not copy paragraphs from existing articles, blog posts, or documentation without attribution.
+Images: only use licensed stock images, original creations, or images with explicit permission.
+When quoting: use short excerpts with proper attribution under fair use guidelines.
+All AI-generated content should include a disclaimer if required by company policy or local regulations.
