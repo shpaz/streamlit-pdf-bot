@@ -1,5 +1,5 @@
 ---
-description: Architecture standards from Canopy (shpaz)
+description: Architecture standards from Canopy (shpaz, locked)
 globs:
 alwaysApply: true
 ---
@@ -7,7 +7,26 @@ alwaysApply: true
 # Architecture standards
 
 ## Structured error responses
-All API errors must return { error: { code, message } } format.
+All API errors must return a consistent JSON structure:
+{ "error": { "code": "SCREAMING_SNAKE_CASE", "message": "Human-readable description", "details": {} } }
+
+Never expose internal details, stack traces, database errors, or file paths in error responses.
+Map all internal errors through an error handler. Use custom error classes with error codes.
+HTTP status codes: 400 for validation, 401 for auth, 403 for permissions, 404 for not found, 409 for conflicts, 500 for unexpected.
+
+## Authentication in middleware
+All authentication and authorization logic must live in middleware/preHandler hooks, never inline in route handlers.
+Route handlers should receive an already-authenticated user context.
+Use a shared auth middleware that validates JWT/session and attaches user info to the request.
+Never parse tokens, verify signatures, or check permissions inside business logic functions.
+Protect all routes by default — explicitly mark public routes rather than protecting private ones.
+
+## Repository pattern for data access
+All database access must go through repository functions — never use raw SQL or ORM calls directly in route handlers or business logic.
+Repository files live in a dedicated directory (src/repositories/ or src/data/).
+Each entity gets its own repository with typed methods: create, findById, findMany, update, delete.
+Route handlers call service functions, which call repositories. Never skip a layer.
+This ensures testability (mock repositories), separation of concerns, and consistent query patterns.
 
 ## Use Python
 Use Python as part of the standard tech stack.
@@ -23,6 +42,3 @@ Use Pytest as part of the standard tech stack.
 
 ## Use Kubernetes
 Use Kubernetes as part of the standard tech stack.
-
-## Helm Chart Deployment
-When using Kubernetes, make sure that you build a Helm chart.
